@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Foreworth · Informe del Comité — FARO-IA Corporate 2030</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fffff8;
+    --ink:#111;
+    --accent:#2a623d;
+    --accent-soft:#2a623d22;
+    --rule:#1111111f;
+    --muted:#11111199;
+    --robusta:#2a623d;
+    --fragil:#b07a2e;
+    --letal:#8a2f2f;
+    --hueco:#9a978c;
+    --maxc:740px;
+    --panelw:400px;
+    --tocw:210px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"EB Garamond",Georgia,serif;
+    font-size:1.4rem;line-height:1.5;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ---------- LAYOUT ---------- */
+  .wrap{
+    display:grid;
+    grid-template-columns:var(--tocw) minmax(0,1fr) var(--panelw);
+    gap:0;max-width:1400px;margin:0 auto;
+    align-items:start;
+  }
+  .toc{
+    position:sticky;top:0;height:100vh;overflow-y:auto;
+    padding:2.2rem 1.1rem 2rem 1.4rem;
+    border-right:1px solid var(--rule);
+    font-size:.92rem;
+  }
+  .toc .brand{font-variant:small-caps;letter-spacing:.04em;color:var(--accent);font-size:1rem;margin-bottom:.2rem}
+  .toc .vtag{color:var(--muted);font-size:.78rem;margin-bottom:1.5rem;font-style:italic}
+  .toc ol{list-style:none;margin:0;padding:0;counter-reset:toc}
+  .toc li{counter-increment:toc;margin:.18rem 0;line-height:1.25}
+  .toc li a{display:block;color:var(--ink);padding:.18rem 0;border-bottom:1px solid transparent}
+  .toc li a::before{content:counter(toc,decimal-leading-zero) "  ";color:var(--muted);font-size:.78rem;font-variant-numeric:tabular-nums}
+  .toc li a.active{color:var(--accent);font-weight:600}
+  .toc li a:hover{text-decoration:none;color:var(--accent)}
+
+  .content{padding:2.2rem clamp(1.2rem,3vw,2.8rem) 8rem;min-width:0}
+
+  .panel{
+    position:sticky;top:0;height:100vh;
+    border-left:1px solid var(--rule);
+    padding:1.6rem 1.2rem;display:flex;flex-direction:column;
+    background:var(--bg);
+  }
+
+  /* ---------- TYPE ---------- */
+  h1{font-weight:400;font-size:clamp(2.6rem,5.2vw,4rem);line-height:1.04;letter-spacing:-.01em;margin:.2rem 0 1rem}
+  h2{font-weight:500;font-size:2.05rem;line-height:1.12;margin:0 0 .5rem;letter-spacing:-.005em}
+  h3{font-style:italic;font-weight:500;font-size:1.55rem;margin:0 0 .4rem;color:#000}
+  h4{font-style:italic;font-weight:500;font-size:1.2rem;margin:1.2rem 0 .3rem;color:#000}
+  p{margin:.55rem 0}
+  .lead{font-size:1.62rem;line-height:1.42}
+  .eyebrow{font-variant:small-caps;letter-spacing:.08em;font-size:.95rem;color:var(--accent);font-weight:600;margin-bottom:.1rem}
+  .muted{color:var(--muted)}
+  .small{font-size:1.05rem}
+  .xsmall{font-size:.92rem}
+  em,i{font-style:italic}
+
+  section.block{padding:3.2rem 0 1rem;border-top:1px solid var(--rule);scroll-margin-top:1rem}
+  section.block:first-of-type{border-top:none;padding-top:1rem}
+  .secnum{font-variant-numeric:tabular-nums;color:var(--muted);font-size:1rem;letter-spacing:.05em}
+
+  /* tags */
+  .tag{display:inline-block;font-size:.74rem;letter-spacing:.06em;font-variant:small-caps;
+    padding:.08em .5em;border:1px solid var(--rule);border-radius:2px;color:var(--muted);
+    vertical-align:middle;margin-left:.3em;font-style:normal;font-weight:500;white-space:nowrap}
+  .tag.hecho{color:var(--accent);border-color:var(--accent-soft)}
+  .tag.fore{color:#5a4b8a;border-color:#5a4b8a33}
+  .tag.hueco{color:var(--letal);border-color:#8a2f2f33}
+  .tag.infer{color:#7a6a2e;border-color:#7a6a2e33}
+
+  /* output-de-modelo chip */
+  .chip-out{font-size:.82rem;color:var(--muted);font-style:italic;border-top:1px dashed var(--rule);padding-top:.5rem;margin-top:.6rem}
+
+  /* thesis cards */
+  .theses{margin:1.4rem 0 0}
+  .thesis{padding:1.3rem 0;border-top:1px solid var(--rule)}
+  .thesis .tnum{font-variant-numeric:tabular-nums;color:var(--accent);font-size:1rem;font-variant:small-caps;letter-spacing:.06em}
+  .thesis .tstmt{font-size:1.7rem;line-height:1.32;font-style:italic;margin:.2rem 0 .3rem}
+  .thesis .tsub{font-size:1.18rem;color:var(--muted)}
+
+  /* preguntas incómodas — heavy weight */
+  .preguntas{margin:.8rem 0 .4rem;border-left:3px solid var(--accent);padding-left:1.1rem}
+  .preguntas .qlabel{font-variant:small-caps;letter-spacing:.07em;font-size:.92rem;color:var(--accent);font-weight:600}
+  .preguntas .q{font-style:italic;font-size:1.42rem;line-height:1.34;margin:.5rem 0}
+
+  /* signposts inline */
+  .signpost{font-size:1.08rem;border-top:1px dotted var(--rule);padding:.45rem 0}
+  .signpost b{font-weight:600}
+  .signpost .thr{color:var(--accent);font-weight:600}
+
+  /* scenario chips row */
+  .scn-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1rem}
+  .scn-pill{font-size:1rem;border:1px solid var(--rule);padding:.3em .7em;border-radius:3px;cursor:pointer;background:none;font-family:inherit;color:var(--ink)}
+  .scn-pill .w{font-variant:small-caps;font-size:.78rem;letter-spacing:.05em;color:var(--muted);margin-left:.4em}
+  .scn-pill[data-w="central"]{border-color:var(--accent);}
+  .scn-pill.sel{background:var(--accent);color:#fffff8}
+  .scn-pill.sel .w{color:#fffff8cc}
+
+  .peso{display:inline-block;font-variant:small-caps;letter-spacing:.05em;font-size:.85rem;padding:.05em .5em;border-radius:2px;font-weight:600}
+  .peso.central{background:var(--accent);color:#fffff8}
+  .peso.relevante{background:#b07a2e;color:#fffff8}
+  .peso.cola{background:#6b6b6b;color:#fffff8}
+
+  /* scenario block */
+  .scnblock{padding:1.6rem 0;border-top:1px solid var(--rule)}
+  .scnblock:first-child{border-top:none}
+  .scnblock .stitle{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+  .scnblock .stesis{font-style:italic;font-size:1.34rem;line-height:1.34;margin:.5rem 0 .2rem}
+
+  /* WIND TUNNEL matrix — visual centerpiece */
+  .tunnel-legend{display:flex;gap:1.2rem;flex-wrap:wrap;margin:.6rem 0 1rem;font-size:1.02rem}
+  .tunnel-legend span{display:inline-flex;align-items:center;gap:.4em}
+  .sw{width:.85em;height:.85em;border-radius:2px;display:inline-block}
+  .sw.r{background:var(--robusta)} .sw.f{background:var(--fragil)} .sw.l{background:var(--letal)}
+  .matrix{width:100%;border-collapse:collapse;margin:.4rem 0 .6rem;font-size:1.02rem}
+  .matrix th,.matrix td{border:1px solid var(--rule);padding:.5rem .55rem;text-align:center;vertical-align:middle}
+  .matrix thead th{font-style:italic;font-weight:500;font-size:1rem;background:#2a623d0a}
+  .matrix th.rowh{text-align:left;font-style:normal;font-weight:500;font-size:1.04rem;width:30%;line-height:1.18}
+  .matrix td.cell{color:#fffff8;font-variant:small-caps;letter-spacing:.03em;font-size:.92rem;font-weight:600}
+  .matrix td.robusta{background:var(--robusta)}
+  .matrix td.fragil{background:var(--fragil)}
+  .matrix td.letal{background:var(--letal)}
+  .matrix td.verdict{font-variant:small-caps;letter-spacing:.04em;font-weight:600;background:#fff;font-size:.96rem}
+  .matrix td.verdict.robusta{color:var(--robusta)}
+  .matrix td.verdict.fragil{color:var(--fragil)}
+  .matrix td.verdict.letal{color:var(--letal)}
+
+  /* nine lenses */
+  .lenses{margin:.6rem 0}
+  .lens{display:grid;grid-template-columns:1fr;gap:.1rem;padding:.7rem 0;border-top:1px solid var(--rule)}
+  .lens .lname{font-style:italic;font-size:1.2rem}
+  .lens .lname .sg{font-style:normal;font-size:.8rem;font-variant:small-caps;letter-spacing:.05em;margin-left:.4em;padding:.05em .45em;border-radius:2px}
+  .sg.amenaza{background:#8a2f2f18;color:var(--letal)}
+  .sg.opo{background:#2a623d18;color:var(--accent)}
+  .sg.neutro{background:#11111110;color:var(--muted)}
+  .sg.hueco{background:#9a978c22;color:#6f6c63}
+  .lbar{display:flex;align-items:center;gap:.6rem;margin:.15rem 0;font-size:1rem}
+  .lbar .lk{width:90px;color:var(--muted);font-size:.92rem}
+  .track{flex:1;height:.62rem;background:#1111110d;border-radius:3px;position:relative;overflow:hidden}
+  .fill{height:100%;border-radius:3px}
+  .fill.teo{background:#2a623d66}
+  .fill.cap{background:var(--accent)}
+  .fill.hatch{background:repeating-linear-gradient(45deg,#9a978c33,#9a978c33 5px,#9a978c11 5px,#9a978c11 10px)}
+  .lens .lgate{font-size:.98rem;color:var(--muted)}
+  .lens .lgate b{color:var(--ink);font-weight:600}
+
+  /* decisions */
+  .horizon{padding:1.4rem 0;border-top:1px solid var(--rule)}
+  .horizon .htitle{font-style:italic;font-size:1.5rem;color:#000}
+  .decision{border:1px solid var(--rule);border-left:3px solid var(--accent);padding:.8rem 1rem;margin:.8rem 0;border-radius:2px}
+  .decision .dtype{font-variant:small-caps;letter-spacing:.05em;font-size:.85rem;font-weight:600}
+  .decision .dtype.noregret{color:var(--accent)}
+  .decision .dtype.opcion{color:#5a4b8a}
+  .decision .dtype.apuesta{color:#b07a2e}
+  .decision .dtype.cobertura{color:#6b6b6b}
+  .decision .daccion{font-size:1.24rem;line-height:1.3;margin:.2rem 0 .5rem}
+  .decision .dmeta{display:grid;grid-template-columns:repeat(2,1fr);gap:.2rem .9rem;font-size:1rem}
+  .decision .dmeta div{line-height:1.25}
+  .decision .dmeta .k{color:var(--muted);font-variant:small-caps;letter-spacing:.04em;font-size:.82rem}
+  .decision .dcharter{font-size:.92rem;color:var(--muted);margin-top:.45rem;font-style:italic}
+
+  /* baseline facts */
+  .facts{margin:.6rem 0}
+  .fact{padding:.55rem 0;border-top:1px solid var(--rule);font-size:1.12rem;line-height:1.32}
+  .fact .fk{font-weight:600}
+  .contradiction{background:#8a2f2f08;border:1px solid #8a2f2f22;padding:.7rem .9rem;border-radius:3px;margin:.7rem 0;font-size:1.08rem}
+
+  /* method trace table */
+  .trace{width:100%;border-collapse:collapse;font-size:1.04rem;margin:.6rem 0}
+  .trace td,.trace th{border-bottom:1px solid var(--rule);padding:.5rem .4rem;text-align:left;vertical-align:top}
+  .trace th{font-style:italic;font-weight:500}
+
+  /* fiche */
+  .fiche{font-size:1.08rem}
+  .fiche dl{display:grid;grid-template-columns:170px 1fr;gap:.35rem .9rem;margin:.6rem 0}
+  .fiche dt{color:var(--muted);font-variant:small-caps;letter-spacing:.04em;font-size:.9rem}
+  .changelog{font-size:1rem;border-top:1px solid var(--rule);margin-top:1rem;padding-top:.6rem}
+  .changelog .cl{padding:.3rem 0;border-bottom:1px dotted var(--rule)}
+
+  /* colofón de autoría — discreto */
+  .colofon{margin-top:3.4rem;padding-top:1.1rem;border-top:1px solid var(--rule);
+    font-size:.92rem;color:var(--muted);font-style:italic;letter-spacing:.01em}
+  .colofon .autor{font-style:normal;color:var(--accent)}
+
+  /* ---------- RIGHT PANEL ---------- */
+  .panel .pctl{display:flex;flex-direction:column;gap:.5rem;margin-bottom:.8rem}
+  .panel .pscn{display:flex;flex-wrap:wrap;gap:.32rem}
+  .panel .pscn button{font-family:inherit;font-size:.82rem;border:1px solid var(--rule);background:none;
+    padding:.22em .5em;border-radius:3px;cursor:pointer;color:var(--ink)}
+  .panel .pscn button.sel{background:var(--accent);color:#fffff8;border-color:var(--accent)}
+  .panel .pyears{display:flex;gap:.32rem}
+  .panel .pyears button{font-family:inherit;font-size:.82rem;border:1px solid var(--rule);background:none;
+    padding:.18em .55em;border-radius:3px;cursor:pointer;color:var(--ink);font-variant-numeric:tabular-nums}
+  .panel .pyears button.sel{background:var(--ink);color:var(--bg)}
+  .panel .pttl{font-style:italic;font-size:1.18rem;color:#000;margin-bottom:.1rem;line-height:1.2}
+  .panel .psub{font-size:.86rem;color:var(--muted);margin-bottom:.7rem}
+  .panel .pbody{flex:1;overflow-y:auto;padding-right:.2rem}
+  .panel .pnote{font-size:.78rem;color:var(--muted);font-style:italic;border-top:1px dashed var(--rule);padding-top:.5rem;margin-top:.5rem}
+
+  /* span bars in panel */
+  .sb{margin:.55rem 0}
+  .sb .sbl{display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:.16rem;gap:.4rem}
+  .sb .sbl .nm{color:var(--ink)}
+  .sb .sbl .vl{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600;font-style:normal;white-space:nowrap}
+  .sb .sbtrack{height:.7rem;background:#1111110d;border-radius:4px;position:relative}
+  .sb .sbspan{position:absolute;height:100%;background:var(--accent-soft);border-radius:4px;transition:left .5s ease,width .5s ease}
+  .sb .sbtick{position:absolute;top:-2px;width:2px;height:calc(100% + 4px);background:var(--accent);transition:left .5s ease}
+  .sb .sbband{font-size:.74rem;color:var(--muted);margin-top:.1rem;font-variant-numeric:tabular-nums}
+  .sb.threat .sbspan{background:#8a2f2f22}
+  .sb.threat .sbtick{background:var(--letal)}
+  .sb.threat .sbl .vl{color:var(--letal)}
+
+  /* kpi list in panel */
+  .pkpi{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dotted var(--rule);padding:.3rem 0;font-size:.94rem;gap:.5rem}
+  .pkpi .kk{color:var(--muted)}
+  .pkpi .kv{font-variant-numeric:tabular-nums;font-weight:600;color:#000;text-align:right}
+  .pkpi .kv.warn{color:var(--letal)}
+  .pkpi .kv.good{color:var(--accent)}
+
+  .pcount{display:flex;gap:.5rem;margin:.4rem 0 .8rem}
+  .pcount .pc{flex:1;text-align:center;border:1px solid var(--rule);border-radius:3px;padding:.5rem .2rem}
+  .pcount .pc .n{font-size:1.7rem;line-height:1;font-variant-numeric:tabular-nums}
+  .pcount .pc .l{font-size:.72rem;font-variant:small-caps;letter-spacing:.04em;color:var(--muted)}
+  .pcount .pc.r .n{color:var(--robusta)} .pcount .pc.f .n{color:var(--fragil)} .pcount .pc.l- .n{color:var(--letal)}
+
+  .psig{font-size:.9rem;border-top:1px dotted var(--rule);padding:.4rem 0;line-height:1.3}
+  .psig .pthr{color:var(--accent);font-weight:600}
+  .psig.threat .pthr{color:var(--letal)}
+
+  /* mobile fallback */
+  .mobile-note{display:none}
+  /* ---------- RESPONSIVE ---------- */
+  img,table,.sb,.track{max-width:100%}
+  .matrix-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.4rem 0 .6rem}
+
+  /* Tablet / iPad landscape e inferiores: una columna */
+  @media (max-width:1200px){
+    .wrap{grid-template-columns:1fr;max-width:820px}
+    .toc{position:static;height:auto;border-right:none;border-bottom:1px solid var(--rule);
+      display:flex;flex-wrap:wrap;gap:.2rem .9rem;
+      padding:1.2rem max(1.4rem,env(safe-area-inset-left)) 1.2rem max(1.4rem,env(safe-area-inset-left))}
+    .toc .brand,.toc .vtag{width:100%}
+    .toc ol{display:flex;flex-wrap:wrap;gap:.1rem .9rem}
+    .toc li a{padding:.1rem 0}
+    .panel{position:static;height:auto;border-left:none;border-top:2px solid var(--accent);
+      margin:2.4rem 0 0;padding:1.4rem clamp(1.2rem,3vw,2.8rem)}
+    .panel .pbody{overflow:visible}
+    .panel .pctl{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center}
+    .content{padding:1.6rem clamp(1.2rem,4vw,2rem) 4rem;
+      padding-left:max(clamp(1.2rem,4vw,2rem),env(safe-area-inset-left));
+      padding-right:max(clamp(1.2rem,4vw,2rem),env(safe-area-inset-right))}
+    .decision .dmeta{grid-template-columns:1fr}
+    /* el panel inline puede ensancharse: dos columnas de span bars en tablet */
+    .panel{max-width:none}
+  }
+
+  /* iPad portrait y tablets medianas */
+  @media (max-width:840px){
+    .wrap{max-width:720px}
+    h1{font-size:clamp(2.4rem,7vw,3.4rem)}
+  }
+
+  /* Teléfonos */
+  @media (max-width:560px){
+    body{font-size:1.2rem;line-height:1.46}
+    h1{font-size:2.1rem;line-height:1.08}
+    h2{font-size:1.78rem}
+    h3{font-size:1.4rem}
+    .lead{font-size:1.38rem}
+    .thesis .tstmt{font-size:1.42rem}
+    .preguntas .q{font-size:1.24rem}
+    .scnblock .stesis{font-size:1.2rem}
+    .matrix{font-size:.86rem;min-width:460px}      /* fuerza scroll horizontal legible */
+    .matrix th.rowh{width:30%}
+    .matrix th,.matrix td{padding:.45rem .4rem}
+    .fiche dl{grid-template-columns:1fr;gap:.1rem .9rem}
+    .fiche dt{margin-top:.5rem}
+    /* tabla de trazabilidad: apilar en móvil (evita desbordamiento) */
+    .trace thead{display:none}
+    .trace,.trace tbody{display:block;width:100%}
+    .trace tr{display:block;border-bottom:1px solid var(--rule);padding:.55rem 0}
+    .trace td{display:block;border:none;padding:.06rem 0}
+    .trace td:first-child{font-weight:600}
+    .trace td:nth-child(2){color:var(--accent);font-size:.98rem}
+    .trace td:nth-child(3){color:var(--muted);font-size:.98rem;font-style:italic}
+    .decision .dmeta{grid-template-columns:1fr}
+    .toc{padding:1.1rem max(1.1rem,env(safe-area-inset-left))}
+    .content{padding:1.4rem max(1.1rem,env(safe-area-inset-left)) 3rem max(1.1rem,env(safe-area-inset-left))}
+    .panel{padding:1.3rem max(1.1rem,env(safe-area-inset-left))}
+    .decision{padding:.7rem .85rem}
+  }
+  @media (max-width:380px){
+    body{font-size:1.14rem}
+    h1{font-size:1.92rem}
+    .trace{font-size:.96rem}
+    .matrix{min-width:420px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= TOC ================= -->
+  <nav class="toc" aria-label="Índice">
+    <div class="brand">FARO·IA Corporate 2030</div>
+    <div class="vtag">Foreworth · Comité de Dirección · v1.0 · 26 jun 2026</div>
+    <ol id="toclist">
+      <li><a href="#s-resumen">Resumen · tres tesis</a></li>
+      <li><a href="#s-metodo">Método y blindaje</a></li>
+      <li><a href="#s-baseline">Línea base</a></li>
+      <li><a href="#s-capacidad">Hitos de capacidad C1–C4</a></li>
+      <li><a href="#s-escenarios">Escenarios</a></li>
+      <li><a href="#s-tunel">Túnel de viento</a></li>
+      <li><a href="#s-lentes">Impacto · nueve lentes</a></li>
+      <li><a href="#s-senales">Señales del cambio</a></li>
+      <li><a href="#s-decisiones">Decisiones por horizonte</a></li>
+      <li><a href="#s-ficha">Ficha del análisis</a></li>
+    </ol>
+  </nav>
+
+  <!-- ================= CONTENT ================= -->
+  <main class="content">
+
+    <!-- 1 · RESUMEN / TRES TESIS -->
+    <section class="block" id="s-resumen" data-state="resumen">
+      <div class="eyebrow">F — Foco · Resumen ejecutivo</div>
+      <h1>La velocidad de la IA juega contra Foreworth, no a favor.</h1>
+      <p class="lead">Para casi cualquier empresa, la IA frontier es viento de cola. Para Foreworth —un SaaS que traduce código fuente en métricas de productividad, calidad, riesgo y coste— es el viento que comoditiza su núcleo. Este informe no predice 2030: prepara al Comité para él. No corona el futuro más probable; prueba si la estrategia vigente aguanta en cada uno, y deja las señales que avisan del cambio.</p>
+      <p class="small muted">Toda cifra es <em>output de modelo</em> bajo condiciones <strong>pre-discovery</strong> (sin línea base financiera interna), con banda P10–P90 y confianza-en-el-proceso separada. <strong>No es guidance ni recomendación de inversión.</strong> Las probabilidades vienen del arbitraje de un consenso adversarial de dos modelos; el sustrato de capacidad, del AI Futures Model (vintage ene-2026).</p>
+
+      <div class="theses" id="theses"></div>
+    </section>
+
+    <!-- 2 · MÉTODO -->
+    <section class="block" id="s-metodo" data-state="metodo">
+      <div class="secnum">02</div>
+      <h2>Método y blindaje</h2>
+      <p>El método usa modelos frontier como <em>generadores</em> de escenarios y la disciplina superforecasting como ancla contra la fantasía. Dos modelos razonan a ciegas, se refutan, y un humano arbitra la divergencia. La concordancia de dos modelos no es prueba: es una hipótesis mejor formulada. Por eso toda conclusión crítica se triangula con evidencia que no es un LLM —los dossiers de fuentes, las tasas base, los documentos primarios.</p>
+      <h3>Lo que afirmamos, y lo que no</h3>
+      <p>El corpus que sostiene el método —Tetlock, mercados de predicción, analítica predictiva— valida la <strong>disciplina</strong> (calibración, vista exterior, descomposición, escenarios), no la predicción puntual a 2030. Aplicarlo a "impacto de la IA hasta 2030" es una extensión del dominio validado. Eso no debilita el método: lo define. Por eso FARO entrega escenarios con bandas y señales falsables, no cifras de 2030. <em>Esa frase es más creíble que cualquier número que pudiéramos inventar.</em></p>
+      <table class="trace">
+        <thead><tr><th>Técnica</th><th>De dónde viene</th><th>Precaución declarada</th></tr></thead>
+        <tbody id="tracebody"></tbody>
+      </table>
+      <p class="small muted">Dos piezas no salen del corpus de forecasting y se etiquetan como lo que son: la curva de capacidad viene del sustrato AI 2027 / AI Futures Model (objetivo móvil externo; el corpus aporta el escepticismo, no las fechas), y la cuarentena de claims comerciales se resuelve por aritmética de consistencia, no por autoridad.</p>
+    </section>
+
+    <!-- 3 · LÍNEA BASE -->
+    <section class="block" id="s-baseline" data-state="baseline">
+      <div class="secnum">03</div>
+      <h2>Línea base — qué es Foreworth</h2>
+      <p>SaaS B2B español (Málaga; antes <em>Belsize Developments</em>) que analiza repositorios de código y devuelve métricas para dirección —CFO/CTO/procurement—, no para el desarrollador individual. Vendido, con tracción pública pequeña pero verificable, intensamente capitalizado y <strong>subescala</strong>. Lo sólido se separa de lo narrativo abajo; los huecos se marcan, no se rellenan.</p>
+      <div class="facts" id="facts"></div>
+      <div class="contradiction" id="contradiction"></div>
+      <p class="small muted">Etiquetas: <span class="tag hecho">hecho</span> fuente pública verificable · <span class="tag hueco">hueco</span> ningún dossier lo sostiene · <span class="tag infer">inferencia</span> conclusión razonada. La capa más débil es la financiera: toda cifra de ingresos es estimación de tercero, nunca P&L.</p>
+    </section>
+
+    <!-- 4 · CAPACIDAD C1-C4 -->
+    <section class="block" id="s-capacidad" data-state="capacidad">
+      <div class="secnum">04 · A — Anticipación</div>
+      <h2>Hitos de capacidad C1–C4</h2>
+      <p>No son etiquetas de inteligencia general: son capacidades que cambian procesos reales. Las fechas vienen de la curva del sustrato (horizonte de tarea de coding doblándose cada ~4 meses; mediana de automatización total del coding en <strong>finales 2029–2030</strong> según parámetros, +2 a +4 años sobre el AI 2027 original; rama agresiva: <em>superhuman coder</em> Mar-2027), desplazadas por la fricción del sector.</p>
+      <p class="lead" style="color:var(--letal)">La asimetría que el Comité debe sentir: para Foreworth, cada hito que llega <em>antes</em> es una amenaza, no una oportunidad. La capacidad que automatiza el análisis de código es la misma que comoditiza su producto.</p>
+      <div id="capability"></div>
+      <p class="small muted">El panel de la derecha muestra la distribución P10–P50–P90 de cada hito y su dirección de impacto sobre Foreworth. <span class="tag fore">forecast</span> con criterio de resolución; <em>output de modelo, no guidance.</em> Sustrato versionado: ver ficha (§10).</p>
+    </section>
+
+    <!-- 5 · ESCENARIOS -->
+    <section class="block" id="s-escenarios" data-state="escenarios">
+      <div class="secnum">05</div>
+      <h2>Cuatro escenarios a 2030</h2>
+      <p>Un escenario es una configuración de parámetros (velocidad del sustrato × adopción × entorno regulatorio/conductual), no una historia. Llevan <strong>peso cualitativo</strong> —central, relevante, cola—, no porcentaje: el propósito es prepararse para los cuatro, sobre todo para el que no se espera. La precisión numérica se reserva para los estados terminales (panel derecho), que sí particionan y anclan en el arbitraje.</p>
+      <p class="small muted">Selecciona un escenario para ver sus estados terminales y señales en el panel. El caso base se nombra, pero la regla de sala es que la estrategia debe sobrevivir también a los otros tres.</p>
+      <div class="scn-row" id="scnrow"></div>
+      <div id="scenarios"></div>
+    </section>
+
+    <!-- 6 · TÚNEL DE VIENTO -->
+    <section class="block" id="s-tunel" data-state="tunel">
+      <div class="secnum">06 · R — Respuesta</div>
+      <h2>Túnel de viento — la estrategia vigente contra cada futuro</h2>
+      <p>El paso que convierte el ejercicio en estratégico: antes de proponer nada nuevo, se meten las <strong>apuestas vigentes de Foreworth</strong> en cada escenario y se mira dónde aguantan y dónde se rompen. <strong>Robusta</strong>: funciona en los cuatro futuros. <strong>Frágil</strong>: flaquea en alguno; necesita cobertura o trigger. <strong>Letal</strong>: la mata un escenario plausible.</p>
+      <div class="tunnel-legend">
+        <span><i class="sw r"></i> Robusta</span>
+        <span><i class="sw f"></i> Frágil</span>
+        <span><i class="sw l"></i> Letal</span>
+      </div>
+      <div class="matrix-scroll"><table class="matrix" id="matrix"></table></div>
+      <h3>La simetría cruel</h3>
+      <p>Las dos apuestas que salvan a Foreworth en <em>difusión gobernada</em> —el nicho de <em>vendor governance</em> y una capa IA auditable— son exactamente las que lo matan en <em>aceleración/absorción</em> y en <em>discontinuidad de confianza</em>. Medir proveedores y desarrolladores es la mejor posición en un futuro y el blanco en otro. Y la apuesta letal de base no es un escenario futuro: es apoyarse en los claims en cuarentena (100+ clientes, 30.000 devs), que detonan en cuanto llega cualquier <em>due diligence</em> —y llega en toda ruta de supervivencia que necesite capital.</p>
+      <p class="small muted">De siete apuestas vigentes: <strong style="color:var(--robusta)">1 robusta</strong>, <strong style="color:var(--fragil)">4 frágiles</strong>, <strong style="color:var(--letal)">2 letales</strong>. La única robusta en los cuatro futuros es profesionalizar el gobierno para conservar la opción de vender.</p>
+    </section>
+
+    <!-- 7 · NUEVE LENTES -->
+    <section class="block" id="s-lentes" data-state="lentes">
+      <div class="secnum">07</div>
+      <h2>Impacto por las nueve lentes — teórico vs capturable</h2>
+      <p>El impacto se reporta en dos columnas que nunca se confunden: <strong>teórico</strong> (lo que la capacidad permite) y <strong>capturable</strong> (lo que Foreworth convierte en P&L dada su fricción). Una hora teóricamente ahorrada no es EBITDA hasta que se reasigna o se elimina de la estructura de coste. Para Foreworth, el impacto neto se concentra en <em>mercado</em> y <em>modelo de negocio</em> como <strong>amenaza</strong> —el sustrato erosiona el foso—, y lo capturable está limitado no por la capacidad, sino por una diferenciación sin probar y una línea base que no existe.</p>
+      <div class="lenses" id="lenses"></div>
+      <p class="small muted">Barras = magnitud ordinal (output de modelo), no euros. <span class="tag hueco">hueco</span> donde no hay base para cuantificar: el impacto en € es infalsificable hoy y su cuantificación está <strong>prohibida hasta discovery</strong>. La puerta limitante de cada lente es lo que la recomendación debe atacar.</p>
+    </section>
+
+    <!-- 8 · SEÑALES -->
+    <section class="block" id="s-senales" data-state="senales">
+      <div class="secnum">08 · O — Observación</div>
+      <h2>Señales que avisan del cambio</h2>
+      <p>Las señales no son un anexo de seguimiento: son protagonistas. Son lo que permite al Comité saber hacia qué escenario se mueve el mundo <em>antes</em> de que sea evidente —y tarde. Cada una: <strong>si</strong> [métrica] cruza [umbral] según [fuente], <strong>entonces</strong> [acción], responsable [owner]. Una señal sin umbral y sin owner es decoración.</p>
+      <p class="small muted">Selecciona un escenario para ver las señales que avisan de que el mundo entra en él. Las de salud interna aplican en todos.</p>
+      <div class="scn-row" id="scnrow2"></div>
+      <div id="signals"></div>
+    </section>
+
+    <!-- 9 · DECISIONES -->
+    <section class="block" id="s-decisiones" data-state="decisiones">
+      <div class="secnum">09</div>
+      <h2>Cartera de decisiones por horizonte</h2>
+      <p>El Comité sale habiendo diversificado capital en cubetas, cada decisión con owner · indicador · trigger · stop rule, anclada al Decision Charter. La recomendación neta no es una lista de opciones: es construir y <em>probar públicamente</em> las tres palancas que harían defendible a Foreworth —dato comparativo propietario, canal repetible, métricas auditadas— antes de que las suites absorban el caso de uso, <strong>o</strong> posicionar un exit ordenado mientras el activo conserva valor narrativo. Es una carrera contra el reloj de la absorción.</p>
+      <p class="small muted"><strong>Decision Charter:</strong> las decisiones que el análisis informa. <span class="tag" style="color:#5a4b8a;border-color:#5a4b8a33">DC-1</span> clasificación del activo · <span class="tag" style="color:#5a4b8a;border-color:#5a4b8a33">DC-2</span> comprometer capital (gated a P1–P3) · <span class="tag" style="color:#5a4b8a;border-color:#5a4b8a33">DC-3</span> dimensionamiento y valoración (gated a P1) · <span class="tag" style="color:#5a4b8a;border-color:#5a4b8a33">DC-4</span> profundidad de partnership (gated a P5+P7).</p>
+      <div id="decisions"></div>
+    </section>
+
+    <!-- 10 · FICHA -->
+    <section class="block" id="s-ficha" data-state="ficha">
+      <div class="secnum">10</div>
+      <h2>Ficha del análisis</h2>
+      <div class="fiche" id="fiche"></div>
+    </section>
+
+    <footer class="colofon">
+      Informe elaborado por <span class="autor">Néstor Guerra</span> · NCompany · 26 de junio de 2026.
+    </footer>
+
+  </main>
+
+  <!-- ================= RIGHT PANEL ================= -->
+  <aside class="panel" aria-label="Panel de datos">
+    <div class="pctl">
+      <div class="pscn" id="panel-scn" role="group" aria-label="Escenario"></div>
+      <div class="pyears" id="panel-years" role="group" aria-label="Año"></div>
+    </div>
+    <div class="pttl" id="panel-ttl">Resumen</div>
+    <div class="psub" id="panel-sub">output de modelo · banda P10–P90</div>
+    <div class="pbody" id="panel-body"></div>
+    <div class="pnote">Cifras = output de modelo con banda, nunca guidance. Pre-discovery: toda cuantificación financiera está gated a cerrar la línea base interna (P1–P3).</div>
+  </aside>
+
+</div>
+
+<script>
+/* =========================================================================
+   FUENTE DE VERDAD ÚNICA — todas las cifras de la web salen de aquí.
+   Reconciliado con el arbitraje del consenso adversarial (A·B, 26-jun-2026).
+   Nada hardcodeado en el marcado que diverja de este objeto.
+   ========================================================================= */
+const DATA = {
+  meta:{
+    cliente:"Foreworth, S.L. (CIF B88100649)",
+    version:"v1.0",
+    fecha_corte:"26 jun 2026",
+    sustrato:"AI 2027 + AI Futures Model — payload ene-2026 (present_day = 2026.0959)",
+    estado:"pre-discovery (sin línea base financiera interna)"
+  },
+
+  theses:[
+    {n:"Tesis 1 — el sustrato",
+     stmt:"La velocidad de la IA frontier juega en contra, no a favor.",
+     sub:"El core de Foreworth —análisis técnico de código— es justo lo que los LLMs baratos comoditizan cada ~4 meses, mientras las suites (Atlassian/DX, GitHub) institucionalizan la categoría alrededor de incumbentes con distribución. La aceleración del sustrato acelera la absorción. El escenario «rápido» es el peligroso."},
+    {n:"Tesis 2 — el foso",
+     stmt:"El único foso posible no es la IA; es el dato comparativo y la métrica auditada.",
+     sub:"El arbitraje sitúa en 17% (10–32%) que Foreworth consolide un foso defendible y en 18% (10–35%) que su capa IA sea diferencial real. Construir «tu IA» es perder contra modelos frontier. Lo no comoditizable es un dataset comparativo cross-cliente difícil de copiar y una metodología que el CFO acepte. Ambos sin probar — la carrera contra el reloj."},
+    {n:"Tesis 3 — la cuña",
+     stmt:"La cuña que te salva en un futuro es la que te mata en otro.",
+     sub:"El nicho «vendor governance» (medir proveedores y desarrolladores) es la mejor posición en difusión gobernada y exactamente el blanco en una discontinuidad de confianza (backlash regulatorio/sindical, Goodhart). La decisión no es «¿es buen nicho?», sino «¿cómo construyo la gobernanza que lo hace ventaja sin que me mate?». Profesionalizar el gobierno para tener la opción de vender es la única apuesta robusta en los cuatro futuros."}
+  ],
+
+  trace:[
+    ["Tasas base · descomposición · calibración","Tetlock, <em>Superforecasting</em>","Dominio empírico de horizonte corto/medio"],
+    ["Incertidumbre del Brier · dependencia entre preguntas","Buncic (reseña académica)","No sustituye la literatura completa de scoring"],
+    ["IA abarata la predicción → sube el valor de sus complementos","Agrawal et al., <em>Prediction Machines</em>","«IA = predicción» no agota lo generativo/agentivo"],
+    ["Uplift · validación fuera de muestra · causalidad","Siegel, <em>Predictive Analytics</em>","Correlación predictiva no prueba causalidad"],
+    ["Anclaje · dotación · precompromiso (para debiasear)","Ariely, <em>Predictably Irrational</em>","Tamaños de efecto dependientes del contexto"],
+    ["Dimensionamiento bajo riesgo de ruina","Kelly Criterion","No aplicar la fórmula mecánicamente a capital corporativo"],
+    ["Hitos · timelines · dinámica de despegue","AI 2027 / AI Futures Model","Objetivo móvil; se triangula, no se trata como verdad"]
+  ],
+
+  /* FORECASTS NUCLEARES — del arbitraje §2.1 */
+  forecasts:[
+    {k:"superv", nm:"Supervivencia como going concern independiente (fin 2028)", p:0.55, lo:0.40, hi:0.68, conf:"Baja", origin:"sólo modelo A — el otro se abstiene (runway no forecasteable)"},
+    {k:"foso",   nm:"Foso / nicho defendible consolidado (no condicionado, fin 2028)", p:0.17, lo:0.10, hi:0.32, conf:"Baja", origin:"ambos, reconciliados al des-condicionar"},
+    {k:"adqest", nm:"Adquisición a múltiplo estratégico (pre-2029)", p:0.12, lo:0.06, hi:0.20, conf:"Baja-media", origin:"sólo A; no contradicho por B"},
+    {k:"adqany", nm:"Cualquier adquisición, incl. asset-sale/acqui-hire (pre-2029)", p:0.30, lo:0.18, hi:0.45, conf:"Baja", origin:"ambos — único solape de magnitudes de exit"},
+    {k:"iadif",  nm:"Capa IA = diferencial propietario real en due diligence", p:0.18, lo:0.10, hi:0.35, conf:"Baja", origin:"ambos; cierra con DD técnica (P2)"},
+    {k:"lider",  nm:"Líder horizontal global de SEI (2030)", p:0.09, lo:0.04, hi:0.18, conf:"Media-baja", origin:"B explícito + A por implicación"}
+  ],
+  quarantine:[
+    {nm:"«>100 clientes» = pagadores activos enterprise a tickets observados", p:0.07, lo:0.03, hi:0.12, conf:"Alta"},
+    {nm:"«30.000 devs/mes» = seats pagados activos", p:0.03, lo:0.01, hi:0.08, conf:"Alta"},
+    {nm:"«$100k AWS» = ACV medio actual", p:0.12, lo:0.05, hi:0.20, conf:"Media-alta"},
+    {nm:"«$400M» = punto central firme de TAM estrecho", p:0.25, lo:0.15, hi:0.35, conf:"Media"}
+  ],
+
+  /* ESTADOS TERMINALES A 2030 — particionan (suma 100). Del arbitraje §2.2 */
+  outcomes:[
+    {k:"sub", nm:"Independiente, subescala, sin foso probado", p:33, lo:22, hi:44},
+    {k:"adq", nm:"Adquirida (múltiplo estratégico ≈12% como sub-caso raro)", p:28, lo:18, hi:42},
+    {k:"abs", nm:"Absorbida / comoditizada, reducida a componente", p:11, lo:5, hi:20},
+    {k:"nicho", nm:"Independiente con nicho defendible (cola horizontal-global 5–9%)", p:15, lo:8, hi:26},
+    {k:"insolv", nm:"Insolvencia / cese sin venta", p:13, lo:6, hi:24}
+  ],
+
+  /* HITOS DE CAPACIDAD C1–C4 — años, sustrato + lag sectorial. Foreworth-específico */
+  capability:[
+    {id:"C1", nm:"Copiloto especialista fiable", def:"Análisis de código a nivel ejecutivo con trazabilidad y calidad de producción.",
+      p10:2026.0, p50:2026.6, p90:2027.5, dir:"amenaza",
+      efecto:"Ya comercial. Comoditiza el core técnico de Foreworth: cualquier LLM analiza código con copiloto."},
+    {id:"C2", nm:"Célula agéntica de proceso", def:"Agente que coordina análisis multi-repo durante días con checkpoints humanos.",
+      p10:2027.0, p50:2028.0, p90:2029.5, dir:"amenaza",
+      efecto:"Las suites incorporan análisis nativo sobre su base instalada; erosiona la necesidad de una capa externa para grandes cuentas."},
+    {id:"C3", nm:"Especialista superior en dominio acotado", def:"Supera al humano en una decisión medible (p.ej. predicción de riesgo de proveedor o defectos).",
+      p10:2028.0, p50:2029.5, p90:2031.5, dir:"ambivalente",
+      efecto:"Redefine la propuesta de valor: foso SI Foreworth posee el dato/modelo; absorción si lo posee un incumbente."},
+    {id:"C4", nm:"Orquestador semi-autónomo", def:"Coordina y rediseña el operating model de gobierno del software end-to-end.",
+      p10:2029.0, p50:2031.0, p90:2033.5, dir:"amenaza",
+      efecto:"El rediseño end-to-end favorece a quien tiene distribución y datos: incumbentes y suites, no un vendor subescala."}
+  ],
+  capAxis:{min:2026, max:2034},
+
+  /* ESCENARIOS — configuración + peso + tesis falsable + preguntas + signposts + estados que amplifica */
+  scenarios:[
+    {k:"base", nm:"Caso base · Comoditización lenta", peso:"central",
+     config:"Sustrato medio · adopción enterprise friccionada por confianza y procurement · suites incorporan SEI gradualmente.",
+     tesis:"Cuando el análisis de código se abarata pero la confianza enterprise frena el despliegue, el valor migra del «dashboard de productividad» hacia quien tenga dato comparativo y método auditado; por ello Foreworth debe probar esas dos palancas antes de que la diferenciación desaparezca.",
+     amplifica:["sub","abs"],
+     preguntas:[
+       "Si el producto se vuelve indistinguible de un LLM con un buen prompt, ¿qué le queda a Foreworth que el cliente no pueda replicar internamente?",
+       "Sin línea base de unit economics, ¿cómo sabe el Comité si está subescala estable o subescala en fuga?"
+     ],
+     signposts:[
+       {m:"ARR 2026 y crecimiento", thr:"<1,5 M€ estancado", src:"Cuentas 2026", what:"confirma comoditización lenta sin tracción", threat:true},
+       {m:"Clientes finales no vinculados al fundador con resultado medido", thr:"0 nuevos en 2026", src:"Interno", what:"el caso de uso no genera referencias propias", threat:true}
+     ]},
+    {k:"A", nm:"Escenario A · Aceleración y absorción", peso:"relevante",
+     config:"Sustrato rápido (rama AI 2027, SC 2027) · LLMs baratos comoditizan el análisis · las suites empaquetan SEI nativo deprisa.",
+     tesis:"Cuando una suite top-3 empaqueta vender governance como feature sobre su base instalada, el valor migra de los vendors especializados hacia la distribución; por ello Foreworth debe ejecutar un exit ordenado antes de que su capa técnica valga cero.",
+     amplifica:["abs","adq"],
+     preguntas:[
+       "Si Atlassian o GitHub lanzan métricas de gobierno de software nativas en 2027, ¿Foreworth tiene 18 meses de ventaja o ya llegó tarde?",
+       "¿La capitalización quemada (7 M€) compra un foso, o solo financia una carrera que el sustrato ya decidió?"
+     ],
+     signposts:[
+       {m:"Suite top-3 lanza SEI / vendor governance nativo", thr:"1 anuncio en base instalada grande", src:"Anuncios de producto", what:"señal fuerte de absorción → acelerar exit", threat:true},
+       {m:"Coste por análisis de repositorio (LLM)", thr:"caída >5× interanual", src:"Pricing de proveedores", what:"el core se comoditiza más rápido de lo previsto", threat:true}
+     ]},
+    {k:"B", nm:"Escenario B · Difusión gobernada", peso:"relevante",
+     config:"Sustrato medio · el regulador y el procurement marcan el ritmo · la confianza/seguridad (SOC2, DPA, EU AI Act) es la puerta limitante.",
+     tesis:"Cuando procurement exige auditar las métricas antes de comprarlas, el valor migra hacia quien tenga gobernanza y método verificable; por ello Foreworth debe convertir la auditoría de sus scores en la cuña —es el único futuro donde su nicho es ventaja, no anécdota.",
+     amplifica:["nicho","adq"],
+     preguntas:[
+       "Si el comprador CFO/procurement exige fórmulas y normalizaciones auditadas, ¿Foreworth las tiene, o vende dashboards sin método?",
+       "La gobernanza de medición que te abre el mercado en B es la misma que te puede matar en C: ¿cómo construyes una sin desencadenar la otra?"
+     ],
+     signposts:[
+       {m:"Guía regulatoria sobre medición de productividad de desarrolladores", thr:"publicación AEPD / EU AI Act", src:"DOUE, AEPD", what:"se abre la cuña de governance auditada → invertir", threat:false},
+       {m:"% ARR partner-sourced repetible con cliente final nombrado", thr:">30% repetible", src:"Interno", what:"el canal auditado escala → doblar", threat:false}
+     ]},
+    {k:"C", nm:"Escenario C · Discontinuidad de confianza", peso:"cola",
+     config:"Cola disyuntiva estructurada, no comodín: crisis de confianza en la medición de desarrolladores —gaming de métricas (Goodhart), bloqueo sindical/comité de empresa, o regulación que prohíbe la medición laboral individual.",
+     tesis:"Cuando medir personas se vuelve tóxico o ilegal, el caso de uso «vendor/developer governance» en su forma actual colapsa; por ello Foreworth debe rediseñar la medición a nivel sistema/proyecto/proveedor —no individuo— antes de que un caso sonado contamine la categoría.",
+     amplifica:["insolv","abs"],
+     preguntas:[
+       "Si un comité de empresa o la AEPD bloquean la medición individual de desarrolladores, ¿qué queda del producto?",
+       "Cuando los proveedores aprendan a optimizar el score (Goodhart), ¿la métrica sigue significando algo, o solo mide quién juega mejor al juego?"
+     ],
+     signposts:[
+       {m:"Caso público de gaming de métricas o bloqueo sindical a la medición", thr:"1 caso sonado o jurisprudencia", src:"Prensa, jurisprudencia laboral", what:"el caso de uso se vuelve tóxico → pivotar medición", threat:true},
+       {m:"Regulación de monitorización laboral individual", thr:"norma que restrinja medición por persona", src:"EU AI Act, normativa laboral", what:"el nicho entero es el blanco", threat:true}
+     ]}
+  ],
+
+  /* SEÑALES DE SALUD INTERNA — cross-escenario */
+  healthSignals:[
+    {m:"Runway / burn", thr:">24m sube · <12m hunde", src:"Cuentas 2024 + management accounts", what:"el tell: 7 M€ captados vs ≤1,5 M€ facturados", owner:"CFO", threat:true},
+    {m:"NRR (net revenue retention)", thr:">110% sube · <90% hunde", src:"Interno / cohortes", what:"compone o tiene fugas", owner:"CCO", threat:false},
+    {m:"Logo churn anual", thr:"<10% sube · >20% hunde", src:"Interno", what:"retención real del caso de uso", owner:"CCO", threat:false},
+    {m:"Auditoría de precisión / falsos positivos de los scores", thr:"auditada y publicable", src:"DD técnica externa", what:"sin esto, vendor governance no es vendible a escala", owner:"CTO", threat:false}
+  ],
+
+  /* TÚNEL DE VIENTO — 7 apuestas vigentes × [base,A,B,C]. r=robusta f=frágil l=letal */
+  tunnelScenarios:["Caso base","A · Aceleración","B · Difusión gob.","C · Discontinuidad"],
+  tunnel:[
+    {bet:"Capa exec/financiera sobre análisis técnico («software como activo gobernable»)", cells:["f","l","r","f"], verdict:"f",
+     why:"Letal en A: las suites empaquetan exactamente esta capa. Robusta en B: es donde el CFO necesita confianza."},
+    {bet:"Nicho vendor governance del desarrollo externalizado (beachhead hispano)", cells:["r","f","r","l"], verdict:"f",
+     why:"La simetría cruel: robusta en base/B, letal en C, porque vendor governance ES medir proveedores."},
+    {bet:"Canal partners (ALTEN / Entelgy / Optimissa)", cells:["f","l","f","f"], verdict:"f",
+     why:"Letal en A: la consultora prefiere su propia capa o la de la suite; Foreworth se vuelve componente sustituible."},
+    {bet:"Crecimiento financiado pre-break-even (7,066 M€ captados)", cells:["f","l","f","l"], verdict:"l",
+     why:"Letal en A y C: si el core se comoditiza o el caso de uso colapsa, el capital quemado no compra foso; riesgo de ruina."},
+    {bet:"Construir capa IA propia ahora (Chief Data&AI 02/2026)", cells:["f","l","r","f"], verdict:"f",
+     why:"Letal en A: compites contra modelos frontier que mejoran cada 4 meses. Solo gana si el activo es el dataset, no el modelo."},
+    {bet:"Apoyo en claims de escala (100+ clientes / 30k devs / logos)", cells:["l","l","l","l"], verdict:"l",
+     why:"Letal en los cuatro: no es escenario futuro, es deuda narrativa presente que detona en cualquier due diligence."},
+    {bet:"Reorg de control a BELSIZE VENTURES (opción exit/financiación)", cells:["r","r","r","f"], verdict:"r",
+     why:"La única robusta: profesionalizar el gobierno conserva la opción de financiar O vender; útil en casi todos los futuros."}
+  ],
+
+  /* NUEVE LENTES — teórico vs capturable (magnitud ordinal 0-100), signo, puerta. ?=hueco */
+  lenses:[
+    {nm:"Cliente", teo:75, cap:25, signo:"neutro", gate:"Fiabilidad / confianza", note:"El CFO quiere ROI auditado de su gasto en software; no confía en dashboards sin fórmulas."},
+    {nm:"Mercado", teo:80, cap:15, signo:"amenaza", gate:"Diferenciación", note:"La formalización de la categoría (Gartner MQ 2026) institucionaliza incumbentes con distribución. El ángulo financiero ya no es exclusivo."},
+    {nm:"Modelo de negocio", teo:60, cap:20, signo:"amenaza", gate:"No-sustituibilidad / captura", note:"Sin foso, presión a comoditización y a ser componente bajo marca de consultora o suite."},
+    {nm:"Operaciones", teo:55, cap:50, signo:"neutro", gate:"Adopción interna", note:"Única lente donde capturable ≈ teórico — pero no confiere ventaja porque todos automatizan."},
+    {nm:"Tecnología y datos", teo:85, cap:null, signo:"hueco", gate:"Acumular dato con consentimiento", note:"El dataset comparativo propietario sería el activo defendible. Capturable DESCONOCIDO — eje del foso, hueco P2."},
+    {nm:"Talento y organización", teo:50, cap:30, signo:"neutro", gate:"Ejecución / seniority", note:"Equipo pequeño rinde más con IA; pero dependencia del fundador y FTE real desconocido."},
+    {nm:"Regulación", teo:70, cap:null, signo:"hueco", gate:"Permisibilidad", note:"Analizar código y medir desarrolladores cae en zona sensible (EU AI Act, AEPD). Coste de gobernanza Y posible cuña — asimétrico."},
+    {nm:"Riesgo", teo:70, cap:25, signo:"amenaza", gate:"Fiabilidad de la métrica (Goodhart)", note:"El gaming de los scores ataca la credibilidad de la métrica = ataca el core."},
+    {nm:"Resultados económicos", teo:null, cap:null, signo:"hueco", gate:"Línea base inexistente (P1)", note:"El impacto en € es infalsificable hoy. Cuantificarlo está prohibido hasta discovery — sería relleno."}
+  ],
+
+  /* CARTERA DE DECISIONES POR HORIZONTE */
+  horizons:[
+    {h:"90–180 días", sub:"No-regrets y cerrar los huecos que desbloquean todo lo demás",
+     items:[
+       {tipo:"noregret", t:"Cerrar la línea base interna (P1–P3) y construir el cuadro de unit economics real",
+        owner:"CFO", ind:"Data room P1–P3 completo (ARR, margen, caja, burn, runway, clientes pagadores)", trg:"Prerequisito — empezar ya", stop:"n/a (es la base de todo)", ch:"DC-2 / DC-3 — desbloquea toda decisión de capital"},
+       {tipo:"noregret", t:"Retirar de todo material comercial y de inversión los claims en cuarentena, o redefinirlos con metodología auditable",
+        owner:"CCO / CEO", ind:"Deck y web sin métricas infalsificables; cohortes reales en su lugar", trg:"Ya — es deuda narrativa activa", stop:"n/a", ch:"DC-1 — credibilidad en cualquier due diligence"},
+       {tipo:"noregret", t:"Auditoría externa de las métricas/scores (precisión, falsos positivos, cobertura por stack)",
+        owner:"CTO / Chief Data&AI", ind:"Informe de auditoría publicable", trg:"Ya", stop:"Si revela métricas no defendibles → replantear la propuesta de valor", ch:"DC-4 · palanca P7"},
+       {tipo:"opcion", t:"Piloto de capa de dato comparativo propietario — empezar a acumular el benchmark cross-cliente",
+        owner:"Chief Data&AI", ind:"Dataset con N clientes, cobertura, frescura", trg:"≥X clientes consienten compartir datos anonimizados en 180d", stop:"Si <umbral de consentimiento/cobertura en 6 meses → no es activo defendible, no sobre-invertir", ch:"Palanca P2 — el eje del foso"}
+     ]},
+    {h:"12 meses", sub:"Opciones de aprendizaje y la decisión de rumbo",
+     items:[
+       {tipo:"apuesta", t:"Validar la repetibilidad del canal partner — convertir logos en deals atribuibles con cliente final nombrado",
+        owner:"CCO", ind:"% ARR partner-sourced repetible", trg:">30% repetible → escalar canal", stop:"<10% o no atribuible en 12m → el canal comoditiza; replantear GTM directo", ch:"DC-4 · palanca P5"},
+       {tipo:"cobertura", t:"Construir gobernanza de medición laboral (privacy-by-design; medir sistema/proyecto/proveedor, no individuo; SOC2/DPA; EU AI Act)",
+        owner:"CISO / Legal", ind:"Certificaciones + diseño no-individual", trg:"Hedge contra C y cuña en B", stop:"n/a (es cobertura)", ch:"Cobertura del Escenario C · cuña del B"},
+       {tipo:"apuesta", t:"Decidir el rumbo: «carrera al foso» vs «posicionar exit», con la línea base ya cerrada",
+        owner:"Comité + BELSIZE VENTURES", ind:"ARR 2026 + señales de absorción", trg:"ARR <1,5 M€ estancado + absorción acelera → exit ordenado · ARR >3 M€/+40% + P2/P7 validándose → financiar la carrera", stop:"Revisión semestral", ch:"DC-2 — la decisión que el análisis informa"}
+     ]},
+    {h:"24–36 meses", sub:"Apuestas mayores y coberturas estructurales",
+     items:[
+       {tipo:"apuesta", t:"Si se eligió la carrera: escalar el dataset propietario + vendor governance auditado en el beachhead hispano antes de la absorción",
+        owner:"CEO / CPO", ind:"NRR, logo churn, cuota en el nicho", trg:"NRR >110% y churn <10% → doblar", stop:"NRR <90% o churn >20% → el foso no cuaja; pivotar a exit", ch:"Estado terminal «nicho defendible» (15%)"},
+       {tipo:"cobertura", t:"Blindar la opcionalidad de exit — mantener el activo vendible (IP limpia, cap table ordenado, métricas auditadas)",
+        owner:"BELSIZE VENTURES / CFO", ind:"Data room permanente listo", trg:"Oferta a múltiplo razonable + señales de absorción → ejecutar", stop:"n/a (es seguro)", ch:"Estado terminal «adquirida» (28%) — captura valor antes de la comoditización"},
+       {tipo:"cobertura", t:"Arquitectura model-agnostic — no depender de un solo LLM",
+        owner:"CTO", ind:"Nº de modelos intercambiables en producción", trg:"Continuo", stop:"n/a", ch:"Gestión de la asimetría del sustrato — la velocidad que comoditiza también abarata si eres agnóstico"}
+     ]},
+    {h:"2030", sub:"Resultado estratégico (no acción — es la posición terminal que el portfolio busca)",
+     items:[
+       {tipo:"apuesta", t:"Posición terminal: estándar de vendor governance auditado en el beachhead (foso), o adquirida capturando valor antes de la comoditización, o absorbida",
+        owner:"Comité", ind:"Cuota en el nicho / múltiplo de salida realizado / supervivencia independiente", trg:"El portfolio anterior busca que las dos primeras dominen sobre la tercera", stop:"—", ch:"Las tres tesis"}
+     ]}
+  ],
+
+  /* LÍNEA BASE — hechos clave etiquetados */
+  facts:[
+    {k:"Identidad y control", v:"Nace como Belsize Developments (2018); pasa a Foreworth (2021, pierde unipersonalidad). En 01/2026 entra BELSIZE VENTURES como administrador. Control fundador indirecto alto; % exacto no verificable.", tag:"hecho"},
+    {k:"Capitalización", v:"Cinco ampliaciones 2021–2024 → capital social 7.066.176 €. Préstamo ENISA 300.000 € (01/2024). Intensidad de capital muy por encima del negocio visible.", tag:"hecho"},
+    {k:"Resultado 2024", v:"Último ejercicio depositado 2024, resultado negativo. Sin prueba pública de break-even.", tag:"hecho"},
+    {k:"Tracción pública", v:"Contratación pública española (ADIF 12.000 €, EMT Madrid; agregado ~222.920 € / 8 adjudicaciones). Lo más verificado y, a la vez, pequeño (~55.700 €/año en la lectura alta).", tag:"hecho"},
+    {k:"Canal", v:"Directo + AWS Marketplace (listing 100.000 USD/12m, 0 reviews) + partners reales (ALTEN, Entelgy; Optimissa menos verificado). Canal incipiente, repetibilidad no probada.", tag:"hecho"},
+    {k:"Capa IA", v:"DORA citado; SPACE no confirmado; sin metodología pública de scores. Chief Data Science & AI Officer contratado 02/2026 → la IA se está construyendo ahora, no es foso maduro.", tag:"infer"},
+    {k:"Unit economics", v:"ARR/MRR, margen bruto, caja, deuda neta, burn mensual, runway, churn, NRR.", tag:"hueco"},
+    {k:"Composición real de la capa IA + dataset propietario", v:"Heurística vs ML vs LLM; benchmark dataset; patentes (no localizadas).", tag:"hueco"},
+    {k:"Base de clientes pagadores activos", v:"Número, concentración, calidad, mix canal/directo; ≥1 referencia no vinculada al fundador.", tag:"hueco"}
+  ],
+  contradiction:"<b>Contradicción abierta — facturación 2024:</b> INFORMA/Empresite la sitúa en 0,6–1,5 M€; Axesor en 0,25–0,75 M€. Ambas son estimación de tercero, ninguna registral, y los rangos apenas solapan. <em>No se elige una: se cierra con las cuentas 2024 completas.</em>",
+
+  fiche:{
+    limites:[
+      "No hay línea base interna: los cuatro dossiers de origen son OSINT sobre fuente pública. Toda la capa financiera es estimación de tercero o movimiento registral de capital, nunca P&L.",
+      "Triangulación estrecha bajo apariencia de amplia: los dossiers comparten motor; cuatro pasadas del mismo motor no son cuatro testigos. Solo la cuarentena de claims se sostiene por aritmética independiente.",
+      "Confianza-en-proceso baja en casi todo, por diseño. Con la línea base interna cerrada, lo honesto son bandas anchas con rider de «condicionado a discovery».",
+      "El sustrato de capacidad es un objetivo móvil: la §5.1 del método ilustra con «mediados 2028», que no cuadra con el payload cargado (medianas 2029–2030). Se usa el payload, no el ejemplo.",
+      "Ninguna cifra es guidance ni recomendación de inversión. La cuantificación del impacto en € está prohibida hasta cerrar P1–P3."
+    ],
+    vintage:[
+      ["Fecha de corte","26 jun 2026"],
+      ["Sustrato de capacidad","AI 2027 + AI Futures Model · payload ene-2026 (present_day = 2026.0959; horizonte de coding doblándose ~0,33 años)"],
+      ["Origen de las probabilidades","Arbitraje del consenso adversarial de dos modelos (A·B), 26-jun-2026"],
+      ["Próxima revisión","Re-anclaje del sustrato Q3 2026 · escenarios y decisiones, semestral"],
+      ["Cadencia","Señales mensual · sustrato trimestral · escenarios y decisiones semestral · auditoría del método anual"]
+    ],
+    changelog:[
+      {d:"26 jun 2026 · v1.0", t:"Primer informe web del Comité. Forecasts y estados terminales del arbitraje A·B. Túnel de viento y cartera de decisiones derivados del dossier + arbitraje. Sustrato vintage ene-2026."},
+      {d:"Pendiente · v1.1", t:"Cerrar P1–P3 (línea base interna) convierte el caso en forecasteable de verdad: las bandas se estrechan y la decisión de rumbo (carrera vs exit) deja de estar gated."}
+    ]
+  }
+};
+
+/* =========================================================================
+   RENDER
+   ========================================================================= */
+const $ = s=>document.querySelector(s);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+const pct=x=>Math.round(x*100)+'%';
+const yr=x=>{const m=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];const y=Math.floor(x);const mo=Math.min(11,Math.floor((x-y)*12));return (x-y<0.08?'':m[mo]+' ')+y;};
+const verdictName={r:'robusta',f:'frágil',l:'letal'};
+const cellClass={r:'robusta',f:'fragil',l:'letal'};
+
+/* span bar for the panel: range lo-hi (0..1) with median tick */
+function spanBar(nm,p,lo,hi,extra,threat){
+  const e=el('div','sb'+(threat?' threat':''));
+  const valTxt = (p==null)?'—':pct(p);
+  e.innerHTML=`<div class="sbl"><span class="nm">${nm}</span><span class="vl">${valTxt}</span></div>
+    <div class="sbtrack">
+      <div class="sbspan" style="left:${lo*100}%;width:${(hi-lo)*100}%"></div>
+      ${p!=null?`<div class="sbtick" style="left:${p*100}%"></div>`:''}
+    </div>
+    <div class="sbband">P10–P90: ${Math.round(lo*100)}–${Math.round(hi*100)}%${extra?' · '+extra:''}</div>`;
+  return e;
+}
+/* span bar on a YEAR axis */
+function spanBarYear(nm,p10,p50,p90,axis,threat){
+  const span=(v)=>((v-axis.min)/(axis.max-axis.min))*100;
+  const e=el('div','sb'+(threat?' threat':''));
+  e.innerHTML=`<div class="sbl"><span class="nm">${nm}</span><span class="vl">P50 ${yr(p50)}</span></div>
+    <div class="sbtrack">
+      <div class="sbspan" style="left:${span(p10)}%;width:${span(p90)-span(p10)}%"></div>
+      <div class="sbtick" style="left:${span(p50)}%"></div>
+    </div>
+    <div class="sbband">P10 ${yr(p10)} · P90 ${yr(p90)}</div>`;
+  return e;
+}
+
+/* ---- CONTENT renders ---- */
+function renderTheses(){
+  const c=$('#theses');
+  DATA.theses.forEach(t=>{
+    const d=el('div','thesis');
+    d.innerHTML=`<div class="tnum">${t.n}</div><div class="tstmt">${t.stmt}</div><div class="tsub">${t.sub}</div>`;
+    c.appendChild(d);
+  });
+}
+function renderTrace(){
+  const b=$('#tracebody');
+  DATA.trace.forEach(r=>{const tr=el('tr');tr.innerHTML=`<td>${r[0]}</td><td>${r[1]}</td><td class="muted">${r[2]}</td>`;b.appendChild(tr);});
+}
+function renderFacts(){
+  const c=$('#facts');
+  DATA.facts.forEach(f=>{
+    const d=el('div','fact');
+    d.innerHTML=`<span class="fk">${f.k}</span> <span class="tag ${f.tag}">${f.tag}</span><br><span class="muted">${f.v}</span>`;
+    c.appendChild(d);
+  });
+  $('#contradiction').innerHTML=DATA.contradiction;
+}
+function renderCapability(){
+  const c=$('#capability');
+  DATA.capability.forEach(m=>{
+    const d=el('div','scnblock');
+    const dirChip = m.dir==='amenaza'?'<span class="sg amenaza" style="font-size:.8rem;font-variant:small-caps;padding:.05em .45em;border-radius:2px">amenaza ▼</span>'
+      : m.dir==='ambivalente'?'<span class="sg neutro" style="font-size:.8rem;font-variant:small-caps;padding:.05em .45em;border-radius:2px">ambivalente ◆</span>'
+      : '<span class="sg opo" style="font-size:.8rem;font-variant:small-caps;padding:.05em .45em;border-radius:2px">oportunidad ▲</span>';
+    d.innerHTML=`<div class="stitle"><h3 style="margin:0">${m.id} · ${m.nm}</h3> ${dirChip} <span class="tag fore">forecast</span></div>
+      <div class="small muted" style="margin:.2rem 0">${m.def}</div>
+      <div style="font-size:1.12rem;margin:.3rem 0"><b>P50 ${yr(m.p50)}</b> · banda ${yr(m.p10)} – ${yr(m.p90)}</div>
+      <div style="font-size:1.12rem">${m.efecto}</div>`;
+    c.appendChild(d);
+  });
+}
+function renderScenarioPills(){
+  [['#scnrow',true],['#scnrow2',false],['#scnrow3',false]].forEach(([sel])=>{
+    const row=$(sel); if(!row)return;
+    DATA.scenarios.forEach(s=>{
+      const b=el('button','scn-pill'+(s.peso==='central'?'':''));
+      b.dataset.k=s.k; b.dataset.w=s.peso;
+      b.innerHTML=`${s.nm}<span class="w">${s.peso}</span>`;
+      b.addEventListener('click',()=>{state.scenario=s.k;syncScenarioUI();applyState();
+        document.querySelector('#s-'+(sel==='#scnrow'?'escenarios':'senales')).scrollIntoView({behavior:'smooth',block:'start'});});
+      row.appendChild(b);
+    });
+  });
+}
+function renderScenarios(){
+  const c=$('#scenarios');
+  DATA.scenarios.forEach(s=>{
+    const d=el('div','scnblock'); d.id='scn-'+s.k;
+    let pq=s.preguntas.map(q=>`<div class="q">“${q}”</div>`).join('');
+    let sp=s.signposts.map(g=>`<div class="signpost ${g.threat?'':''}"><b>${g.m}</b> — cruza <span class="thr">${g.thr}</span> · ${g.src} → ${g.what}</div>`).join('');
+    d.innerHTML=`<div class="stitle"><h3 style="margin:0">${s.nm}</h3> <span class="peso ${s.peso}">${s.peso}</span></div>
+      <div class="small muted" style="margin:.25rem 0">${s.config}</div>
+      <div class="stesis">${s.tesis}</div>
+      <div class="preguntas"><div class="qlabel">Preguntas incómodas</div>${pq}</div>
+      <div style="margin-top:.5rem"><div class="qlabel" style="font-size:.92rem;color:var(--muted);font-variant:small-caps;letter-spacing:.07em">Signposts — qué avisa de la entrada</div>${sp}</div>`;
+    c.appendChild(d);
+  });
+}
+function renderMatrix(){
+  const t=$('#matrix');
+  let head='<thead><tr><th class="rowh">Apuesta vigente</th>';
+  DATA.tunnelScenarios.forEach(s=>head+=`<th>${s}</th>`);
+  head+='<th>Veredicto</th></tr></thead>';
+  let body='<tbody>';
+  DATA.tunnel.forEach(r=>{
+    body+=`<tr><th class="rowh">${r.bet}</th>`;
+    r.cells.forEach(c=>body+=`<td class="cell ${cellClass[c]}">${verdictName[c]}</td>`);
+    body+=`<td class="verdict ${cellClass[r.verdict]}">${verdictName[r.verdict]}</td></tr>`;
+  });
+  body+='</tbody>';
+  t.innerHTML=head+body;
+}
+function renderLenses(){
+  const c=$('#lenses');
+  DATA.lenses.forEach(l=>{
+    const d=el('div','lens');
+    const sgTxt={amenaza:'amenaza',opo:'oportunidad',neutro:'neutro',hueco:'hueco'}[l.signo];
+    const teoBar=`<div class="lbar"><span class="lk">teórico</span><div class="track"><div class="fill teo" style="width:${l.teo??0}%"></div></div></div>`;
+    const capBar = l.cap==null
+      ? `<div class="lbar"><span class="lk">capturable</span><div class="track"><div class="fill hatch" style="width:100%"></div></div></div>`
+      : `<div class="lbar"><span class="lk">capturable</span><div class="track"><div class="fill cap" style="width:${l.cap}%"></div></div></div>`;
+    const teoShow = l.teo==null?`<div class="lbar"><span class="lk">teórico</span><div class="track"><div class="fill hatch" style="width:100%"></div></div></div>`:teoBar;
+    d.innerHTML=`<div class="lname">${l.nm} <span class="sg ${l.signo}">${sgTxt}</span></div>
+      ${teoShow}${capBar}
+      <div class="lgate"><b>Puerta:</b> ${l.gate} — <span class="muted">${l.note}</span></div>`;
+    c.appendChild(d);
+  });
+}
+function renderSignals(){
+  const c=$('#signals');
+  c.innerHTML='';
+  const s=DATA.scenarios.find(x=>x.k===state.scenario);
+  const head=el('div'); head.innerHTML=`<h3>Hacia ${s.nm}</h3>`;
+  c.appendChild(head);
+  s.signposts.forEach(g=>{
+    const d=el('div','signpost');
+    d.innerHTML=`<b>${g.m}</b> — <b>si</b> cruza <span class="thr">${g.thr}</span> según ${g.src}, <b>entonces</b> ${g.what}.`;
+    c.appendChild(d);
+  });
+  const h=el('div'); h.innerHTML=`<h4>Señales de salud interna (en todos los escenarios)</h4>`;
+  c.appendChild(h);
+  DATA.healthSignals.forEach(g=>{
+    const d=el('div','signpost');
+    d.innerHTML=`<b>${g.m}</b> — umbral <span class="thr">${g.thr}</span> · ${g.src}. <span class="muted">${g.what}</span> · owner ${g.owner}.`;
+    c.appendChild(d);
+  });
+}
+function renderDecisions(){
+  const c=$('#decisions');
+  DATA.horizons.forEach(hz=>{
+    const wrap=el('div','horizon');
+    wrap.innerHTML=`<div class="htitle">${hz.h}</div><div class="small muted">${hz.sub}</div>`;
+    hz.items.forEach(it=>{
+      const tlabel={noregret:'No-regret',opcion:'Opción real',apuesta:'Apuesta',cobertura:'Cobertura'}[it.tipo];
+      const d=el('div','decision');
+      d.innerHTML=`<div class="dtype ${it.tipo}">${tlabel}</div>
+        <div class="daccion">${it.t}</div>
+        <div class="dmeta">
+          <div><span class="k">Owner</span><br>${it.owner}</div>
+          <div><span class="k">Indicador</span><br>${it.ind}</div>
+          <div><span class="k">Trigger</span><br>${it.trg}</div>
+          <div><span class="k">Stop rule</span><br>${it.stop}</div>
+        </div>
+        <div class="dcharter">Ancla: ${it.ch}</div>`;
+      wrap.appendChild(d);
+    });
+    c.appendChild(wrap);
+  });
+}
+function renderFiche(){
+  const c=$('#fiche');
+  let lim='<h3>Límites — lo que no se sabe</h3><ul style="margin:.3rem 0 1rem;padding-left:1.2rem">'+DATA.fiche.limites.map(x=>`<li style="margin:.35rem 0">${x}</li>`).join('')+'</ul>';
+  let vin='<h3>Vintage y versionado</h3><dl>'+DATA.fiche.vintage.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')+'</dl>';
+  let chg='<div class="changelog"><h4>Changelog</h4>'+DATA.fiche.changelog.map(r=>`<div class="cl"><b>${r.d}</b> — ${r.t}</div>`).join('')+'</div>';
+  c.innerHTML=lim+vin+chg;
+}
+
+/* =========================================================================
+   RIGHT PANEL — applyState
+   ========================================================================= */
+const state={section:'resumen',scenario:'base',year:2028};
+
+function panelControls(){
+  const scn=$('#panel-scn');
+  DATA.scenarios.forEach(s=>{
+    const b=el('button',null,s.nm.split('·')[0].trim()==='Caso base'?'Base':s.k);
+    b.title=s.nm; b.dataset.k=s.k;
+    b.addEventListener('click',()=>{state.scenario=s.k;syncScenarioUI();applyState();});
+    scn.appendChild(b);
+  });
+  const yrs=$('#panel-years');
+  [2026,2028,2030].forEach(y=>{
+    const b=el('button',null,String(y)); b.dataset.y=y;
+    b.addEventListener('click',()=>{state.year=y;syncScenarioUI();applyState();});
+    yrs.appendChild(b);
+  });
+}
+function syncScenarioUI(){
+  document.querySelectorAll('#panel-scn button').forEach(b=>b.classList.toggle('sel',b.dataset.k===state.scenario));
+  document.querySelectorAll('#panel-years button').forEach(b=>b.classList.toggle('sel',+b.dataset.y===state.year));
+  document.querySelectorAll('.scn-pill').forEach(b=>b.classList.toggle('sel',b.dataset.k===state.scenario));
+}
+
+function applyState(){
+  const body=$('#panel-body'); body.innerHTML='';
+  const sec=state.section;
+  const setHdr=(t,s)=>{$('#panel-ttl').innerHTML=t;$('#panel-sub').innerHTML=s;};
+
+  if(sec==='resumen'||sec==='metodo'){
+    setHdr('Forecasts nucleares','probabilidad · banda P10–P90 · confianza-en-proceso');
+    DATA.forecasts.forEach(f=>{
+      body.appendChild(spanBar(f.nm,f.p,f.lo,f.hi,'conf. '+f.conf, f.k==='abs'));
+    });
+    const note=el('div','pnote','Confianza baja en casi todo es el titular, no un defecto: con la línea base interna cerrada, las bandas son anchas por diseño.');
+    body.appendChild(note);
+  }
+  else if(sec==='baseline'){
+    setHdr('Claims en cuarentena','credences de interpretación · triangulación independiente');
+    DATA.quarantine.forEach(q=>body.appendChild(spanBar(q.nm,q.p,q.lo,q.hi,'conf. '+q.conf,true)));
+    const note=el('div','pnote','Lo más sólido del expediente: dos checks de Fermi independientes los descartan como métricas válidas. No entran en modelos de demanda, escala o ARR.');
+    body.appendChild(note);
+  }
+  else if(sec==='capacidad'){
+    setHdr('Hitos de capacidad C1–C4','distribución P10–P50–P90 · sustrato ene-2026');
+    DATA.capability.forEach(m=>{
+      body.appendChild(spanBarYear(m.id+' · '+m.nm,m.p10,m.p50,m.p90,DATA.capAxis,m.dir==='amenaza'));
+    });
+    const k=el('div'); k.style.marginTop='.6rem';
+    const reached=DATA.capability.filter(m=>m.p50<=state.year).length;
+    k.innerHTML=`<div class="pkpi"><span class="kk">Hitos con P50 ≤ ${state.year}</span><span class="kv ${reached>=3?'warn':''}">${reached} / 4</span></div>
+      <div class="pkpi"><span class="kk">Dirección de impacto para Foreworth</span><span class="kv warn">3 de 4 = amenaza</span></div>`;
+    body.appendChild(k);
+    body.appendChild(el('div','pnote','Para Foreworth, cada hito que llega antes acelera la comoditización. Mueve el año para ver cuántos hitos ya muerden.'));
+  }
+  else if(sec==='escenarios'||sec==='senales'||sec==='tunel'||sec==='lentes'){
+    const s=DATA.scenarios.find(x=>x.k===state.scenario);
+    setHdr(s.nm,`peso ${s.peso} · estados terminales que amplifica`);
+    /* terminal outcomes, highlighting amplified */
+    DATA.outcomes.forEach(o=>{
+      const amp=s.amplifica.includes(o.k);
+      const e=spanBar(o.nm,o.p/100,o.lo/100,o.hi/100, amp?'◀ amplifica':'', o.k==='abs'||o.k==='insolv');
+      if(amp){e.style.background='#2a623d08';e.style.borderRadius='4px';e.style.padding='.2rem .35rem';e.style.margin='.35rem -.35rem';}
+      body.appendChild(e);
+    });
+    /* signposts for this scenario */
+    const sg=el('div'); sg.style.marginTop='.7rem';
+    sg.innerHTML='<div class="pkpi" style="border:none"><span class="kk" style="font-variant:small-caps;letter-spacing:.05em">Signposts del escenario</span><span></span></div>';
+    s.signposts.forEach(g=>{
+      const d=el('div','psig'+(g.threat?' threat':''));
+      d.innerHTML=`<b>${g.m}</b><br>cruza <span class="pthr">${g.thr}</span> · ${g.src}`;
+      sg.appendChild(d);
+    });
+    body.appendChild(sg);
+    body.appendChild(el('div','pnote','Estados terminales = partición que suma 100% (output de modelo, banda P10–P90). El escenario no lleva porcentaje: amplifica unos estados sobre otros.'));
+  }
+  else if(sec==='decisiones'){
+    setHdr('Asimetría de la decisión','coste de equivocarse en cada dirección');
+    const rows=[
+      ['Estado terminal favorable (foso)','15%','good'],
+      ['Estado terminal de captura (adquirida)','28%','good'],
+      ['Estado terminal adverso (absorbida)','11%','warn'],
+      ['Estado terminal de ruina (insolvencia)','13%','warn'],
+      ['Subescala persistente (modal)','33%','']
+    ];
+    rows.forEach(r=>{const d=el('div','pkpi');d.innerHTML=`<span class="kk">${r[0]}</span><span class="kv ${r[2]}">${r[1]}</span>`;body.appendChild(d);});
+    body.appendChild(el('div','pnote','La carrera al foso y el exit ordenado buscan que los dos primeros dominen sobre los dos últimos. El dimensionamiento es Kelly prudente: pequeño con evidencia débil, no escalar sin validar el edge.'));
+  }
+  else if(sec==='ficha'){
+    setHdr('Vintage del análisis','objetivo móvil · fecha de caducidad declarada');
+    DATA.fiche.vintage.forEach(r=>{const d=el('div','pkpi');d.innerHTML=`<span class="kk">${r[0]}</span><span class="kv" style="font-weight:500;font-size:.86rem;text-align:right">${r[1]}</span>`;body.appendChild(d);});
+    body.appendChild(el('div','pnote','Un informe de IA sin versión y fecha de revisión es una fotografía con caducidad oculta.'));
+  }
+
+  /* relevance of scenario controls */
+  const scnRelevant=['escenarios','senales','tunel','lentes'].includes(sec);
+  $('#panel-scn').style.opacity=scnRelevant?'1':'.4';
+  $('#panel-years').style.opacity=(sec==='capacidad')?'1':'.4';
+}
+
+/* =========================================================================
+   SCROLL OBSERVER + TOC
+   ========================================================================= */
+function setupObserver(){
+  const secs=[...document.querySelectorAll('section.block')];
+  const tocLinks=document.querySelectorAll('#toclist a');
+  const byId={};
+  tocLinks.forEach(a=>byId[a.getAttribute('href').slice(1)]=a);
+  let current=null;
+  function pick(){
+    // sección activa = la última cuyo borde superior ya cruzó el 40% del viewport
+    const line=window.innerHeight*0.4;
+    let active=secs[0];
+    for(const s of secs){ if(s.getBoundingClientRect().top<=line) active=s; }
+    if(active===current) return;
+    current=active;
+    state.section=active.dataset.state||'resumen';
+    tocLinks.forEach(a=>a.classList.remove('active'));
+    if(byId[active.id]) byId[active.id].classList.add('active');
+    applyState();
+  }
+  let ticking=false;
+  window.addEventListener('scroll',()=>{
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(()=>{ pick(); ticking=false; });
+  },{passive:true});
+  window.addEventListener('resize',pick,{passive:true});
+  pick();
+}
+
+/* INIT */
+renderTheses();
+renderTrace();
+renderFacts();
+renderCapability();
+renderScenarioPills();
+renderScenarios();
+renderMatrix();
+renderLenses();
+renderDecisions();
+renderFiche();
+panelControls();
+renderSignals();
+syncScenarioUI();
+
+/* re-render signals when scenario changes via any control */
+const _apply=applyState;
+applyState=function(){ _apply(); if(state.section==='senales')renderSignals(); };
+
+setupObserver();
+applyState();
+</script>
+</body>
+</html>
